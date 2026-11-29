@@ -12,7 +12,7 @@
 
     <artifactId>freemind-plugins</artifactId>
     <name>FreeMind Plugins</name>
-    <description>Active FreeMind plugins (svg, socket, help, map)</description>
+    <description>Active FreeMind plugins (pdf, socket, help, map)</description>
 
     <dependencies>
         <!-- Core (for classpath) -->
@@ -22,7 +22,7 @@
             <version>${project.version}</version>
         </dependency>
 
-        <!-- SVG Plugin dependencies (Batik) -->
+        <!-- PDF export dependencies (Batik) -->
         <dependency>
             <groupId>org.apache.xmlgraphics</groupId>
             <artifactId>batik-anim</artifactId>
@@ -102,7 +102,7 @@
             <version>1.0</version>
         </dependency>
 
-        <!-- SVG Plugin system-scope dependencies -->
+        <!-- PDF export system-scope dependencies -->
         <dependency>
             <groupId>freemind</groupId>
             <artifactId>pdf-transcoder</artifactId>
@@ -164,7 +164,7 @@
                                 <resource>
                                     <directory>${project.basedir}/..</directory>
                                     <includes>
-                                        <include>plugins/ExportSvg.xml</include>
+                                        <include>plugins/ExportPdf.xml</include>
                                         <include>plugins/CollaborationSocket.xml</include>
                                         <include>plugins/FreemindHelp.xml</include>
                                         <include>plugins/MapViewer.xml</include>

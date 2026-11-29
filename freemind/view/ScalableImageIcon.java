@@ -46,7 +46,16 @@ public class ScalableImageIcon extends ImageIcon {
 	}
 
 	public void setScale(float pScale) {
-		this.mScale = pScale;
+		if (Float.compare(this.mScale, pScale) != 0) {
+			this.mScale = pScale;
+			mScaledImage = null;
+		}
+	}
+
+	@Override
+	public void setImage(Image image) {
+		super.setImage(image);
+		mScaledImage = null;
 	}
 
 	@Override
@@ -72,6 +81,9 @@ public class ScalableImageIcon extends ImageIcon {
 		}
 		int width = image.getWidth(observer);
 		int height = image.getHeight(observer);
+		if (width <= 0 || height <= 0) {
+			return;
+		}
 		final Graphics2D g2d = (Graphics2D) g.create(x, y,
 				(int) (width * mScale), (int) (height * mScale));
 

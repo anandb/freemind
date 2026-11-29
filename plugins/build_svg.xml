@@ -1,6 +1,6 @@
 <project name="freemind_plugins" default="dist" basedir=".">
 	
-	<property name="plugin.xml" location="${src}/plugins/ExportSvg.xml" />
+	<property name="plugin.xml" location="${src}/plugins/ExportPdf.xml" />
 	<property name="plugin.dir" value="plugins/svg"/>
 	<property name="local.plugin.dir" location="${src}/plugins/svg"/>
 	<property name="plugin.jar" value="svg_plugin.jar" />

@@ -18,6 +18,7 @@ Fork of [FreeMind](https://freemind.sourceforge.io) — a mind mapping applicati
 
 ##### UI & Rendering
 - HighDPI support for map viewer (JMapViewer 2.17)
+- SVG icons ship as 16/32/64/128 px PNG renditions; runtime icon loading does not invoke Batik. Regenerate them with `tools/render-svg-icons.sh` after editing an SVG.
 - Null guards in `ScalableImageIcon` and `MultipleImage` for headless/GPU rendering
 - Locale-independent test date parsing (`SimpleDateFormat` with explicit pattern)
 - Removed deprecated `FreeMindApplet` (Java no longer supports applets)
