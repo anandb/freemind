@@ -40,6 +40,7 @@ import tests.freemind.findreplace.FindTextTests;
 	ToolsTests.class,
 	ExportTests.class,
 	LayoutTests.class,
+	ForceDirectedLayoutTests.class,
 	LastOpenedTests.class,
 	StandaloneMapTests.class,
 	CollaborationTests.class,

@@ -74,6 +74,10 @@ public class BezierEdgeView extends EdgeView {
 	}
 
 	public Color getColor() {
+		NodeView target = getTarget();
+		if (target != null && target.isDragged()) {
+			return Color.DARK_GRAY;
+		}
 		return getModel().getColor();
 	}
 }

@@ -37,7 +37,11 @@ public abstract class EdgeView {
 	private NodeView target;
 	protected NodeView source;
 	protected Point start, end;
-	protected static final BasicStroke DEF_STROKE = new BasicStroke();
+	protected static final Stroke DEF_STROKE = new BasicStroke(1.0f,
+			BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10.0f,
+			new float[] { 2.0f, 4.0f }, 0.0f);
+	protected static final Stroke DEF_DRAG_STROKE = new BasicStroke(1.5f,
+			BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER);
 
 	static Stroke ECLIPSED_STROKE = null;
 
@@ -78,8 +82,14 @@ public abstract class EdgeView {
 
 	public Stroke getStroke() {
 		int width = getWidth();
+		NodeView targetView = getTarget();
+		boolean dragged = targetView != null && targetView.isDragged();
 		if (width == EdgeAdapter.WIDTH_THIN) {
-			return DEF_STROKE;
+			return dragged ? DEF_DRAG_STROKE : DEF_STROKE;
+		}
+		if (dragged) {
+			return new BasicStroke(Math.max(2.0f, width * getMap().getZoom()),
+					BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER);
 		}
 		return new BasicStroke(width * getMap().getZoom(),
 				BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER);

@@ -87,6 +87,15 @@ public class NodeView extends JComponent implements TreeModelListener {
 																// on
 																// drag over
 	private boolean isLong = false;
+	private boolean isDragged = false;
+
+	public boolean isDragged() {
+		return isDragged;
+	}
+
+	public void setDragged(boolean pDragged) {
+		isDragged = pDragged;
+	}
 
 	public final static int DRAGGED_OVER_NO = 0;
 	public final static int DRAGGED_OVER_SON = 1;
