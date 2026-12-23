@@ -757,6 +757,13 @@ public class OptionPanel implements TextTranslator {
 						"antialias_edges", "antialias_all", "antialias_none" },
 				this)); // true
 
+		controls.add(new NextLineProperty());
+		controls.add(new SeparatorProperty("force_directed_layout"));
+		controls.add(new NumberProperty("force_directed_vertical_gap.tooltip",
+				"force_directed_vertical_gap", 0, 500, 1));
+		controls.add(new NumberProperty("force_directed_horizontal_nudge.tooltip",
+				"force_directed_horizontal_nudge", 0, 500, 1));
+
 		/* ***************************************************************** */
 		controls.add(new NextLineProperty());
 		controls.add(new SeparatorProperty("initial_map_size"));

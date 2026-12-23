@@ -46,7 +46,8 @@ import freemind.view.mindmapview.NodeView;
  */
 public class ForceDirectedLayout extends PermanentMindMapNodeHookAdapter {
 
-	private static final int MIN_GAP_PX = 20;
+	private static final int MIN_GAP_PX = 8;
+	private static final int MIN_HORIZONTAL_NUDGE_PX = 10;
 	private static final int MAX_ITERATIONS = 80;
 	private static final double EPSILON = 0.5;
 	private static final Logger LOGGER = Logger
@@ -89,6 +90,18 @@ public class ForceDirectedLayout extends PermanentMindMapNodeHookAdapter {
 	public void onRemoveChildren(MindMapNode oldChildNode, MindMapNode oldDad) {
 		super.onRemoveChildren(oldChildNode, oldDad);
 		scheduleDistribute();
+	}
+
+	private int getIntProperty(String key, int defaultValue) {
+		try {
+			String value = getMindMapController().getFrame().getProperty(key);
+			if (value != null) {
+				return Integer.parseInt(value.trim());
+			}
+		} catch (Throwable t) {
+			// fall through
+		}
+		return defaultValue;
 	}
 
 	private void scheduleDistribute() {
@@ -209,8 +222,13 @@ public class ForceDirectedLayout extends PermanentMindMapNodeHookAdapter {
 		if (boxes.size() < 2) {
 			return false;
 		}
-		double minGap = view.getZoomed(MIN_GAP_PX);
-		ForceDirectedNodeDistributor.distribute(boxes, minGap, MAX_ITERATIONS);
+		int verticalGapPx = getIntProperty("force_directed_vertical_gap", MIN_GAP_PX);
+		int horizontalNudgePx = getIntProperty("force_directed_horizontal_nudge",
+				MIN_HORIZONTAL_NUDGE_PX);
+		double minGap = view.getZoomed(Math.max(0, verticalGapPx));
+		double horizontalNudge = view.getZoomed(Math.max(0, horizontalNudgePx));
+		ForceDirectedNodeDistributor.distribute(boxes, minGap, MAX_ITERATIONS,
+				horizontalNudge);
 		boolean changed = false;
 		for (int i = 0; i < boxes.size(); i++) {
 			NodeBox box = boxes.get(i);

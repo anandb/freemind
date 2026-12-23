@@ -80,6 +80,15 @@ public class ForceDirectedNodeDistributor {
 	 */
 	public static void distribute(List<NodeBox> boxes, double minGap,
 			int maxIterations) {
+		distribute(boxes, minGap, maxIterations, 10.0);
+	}
+
+	/**
+	 * @param horizontalNudgePx
+	 *            horizontal spread amount applied when separating vertically
+	 */
+	public static void distribute(List<NodeBox> boxes, double minGap,
+			int maxIterations, double horizontalNudgePx) {
 		if (boxes == null || boxes.size() < 2) {
 			return;
 		}
@@ -95,7 +104,7 @@ public class ForceDirectedNodeDistributor {
 						continue;
 					}
 					moved = true;
-					applyRepulsion(a, b, gap);
+					applyRepulsion(a, b, gap, horizontalNudgePx);
 				}
 			}
 			if (!moved) {
@@ -122,7 +131,8 @@ public class ForceDirectedNodeDistributor {
 		return upper.bottom() + gap - lower.top();
 	}
 
-	private static void applyRepulsion(NodeBox a, NodeBox b, double gap) {
+	private static void applyRepulsion(NodeBox a, NodeBox b, double gap,
+			double horizontalNudgePx) {
 		if (a.fixed && b.fixed) {
 			return;
 		}
@@ -137,7 +147,8 @@ public class ForceDirectedNodeDistributor {
 		} else {
 			applyVertical(a, b, penY);
 			// Add a small horizontal nudge so force also acts along x-axis.
-			double nudge = Math.min(penY * 1.4, Math.max(12.0, gap * 1.6));
+			double maxNudge = Math.max(0.0, horizontalNudgePx);
+			double nudge = Math.min(penY * 1.4, maxNudge);
 			applyHorizontalNudge(a, b, nudge);
 		}
 	}
