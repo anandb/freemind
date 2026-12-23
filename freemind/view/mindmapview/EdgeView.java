@@ -37,9 +37,14 @@ public abstract class EdgeView {
 	private NodeView target;
 	protected NodeView source;
 	protected Point start, end;
-	protected static final Stroke DEF_STROKE = new BasicStroke(1.0f,
+	protected static final Stroke DEF_SOLID_STROKE = new BasicStroke();
+	protected static final Stroke DEF_STROKE = DEF_SOLID_STROKE;
+	protected static final Stroke DEF_DOTTED_STROKE = new BasicStroke(1.0f,
 			BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10.0f,
 			new float[] { 2.0f, 4.0f }, 0.0f);
+	protected static final Stroke DEF_DASHED_STROKE = new BasicStroke(1.0f,
+			BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10.0f,
+			new float[] { 6.0f, 4.0f }, 0.0f);
 	protected static final Stroke DEF_DRAG_STROKE = new BasicStroke(1.5f,
 			BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER);
 
@@ -80,19 +85,35 @@ public abstract class EdgeView {
 
 	public abstract Color getColor();
 
+	protected Stroke getStandardStroke(float width) {
+		String stroke = freemind.main.Resources.getInstance()
+				.getProperty(freemind.main.FreeMind.RESOURCES_EDGE_STROKE);
+		if ("solid".equals(stroke)) {
+			return new BasicStroke(width, BasicStroke.CAP_BUTT,
+					BasicStroke.JOIN_MITER);
+		}
+		if ("dashed".equals(stroke)) {
+			return new BasicStroke(width, BasicStroke.CAP_BUTT,
+					BasicStroke.JOIN_MITER, 10.0f, new float[] { 6.0f, 4.0f }, 0.0f);
+		}
+		return new BasicStroke(width, BasicStroke.CAP_BUTT,
+				BasicStroke.JOIN_MITER, 10.0f, new float[] { 2.0f, 4.0f }, 0.0f);
+	}
+
 	public Stroke getStroke() {
 		int width = getWidth();
 		NodeView targetView = getTarget();
 		boolean dragged = targetView != null && targetView.isDragged();
 		if (width == EdgeAdapter.WIDTH_THIN) {
-			return dragged ? DEF_DRAG_STROKE : DEF_STROKE;
+			float thinWidth = 1.0f;
+			return dragged ? DEF_DRAG_STROKE : getStandardStroke(thinWidth);
 		}
+		float zoomedWidth = width * getMap().getZoom();
 		if (dragged) {
-			return new BasicStroke(Math.max(2.0f, width * getMap().getZoom()),
+			return new BasicStroke(Math.max(2.0f, zoomedWidth),
 					BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER);
 		}
-		return new BasicStroke(width * getMap().getZoom(),
-				BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER);
+		return getStandardStroke(zoomedWidth);
 	}
 
 	public int getWidth() {

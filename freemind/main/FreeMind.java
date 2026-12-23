@@ -137,6 +137,8 @@ public class FreeMind extends JFrame implements FreeMindMain, ActionListener {
 
 	public static final String RESOURCES_EDGE_STYLE = "standardedgestyle";
 
+	public static final String RESOURCES_EDGE_STROKE = "standardedgestroke";
+
 	public static final String RESOURCES_CLOUD_COLOR = "standardcloudcolor";
 
 	public static final String RESOURCES_LINK_COLOR = "standardlinkcolor";

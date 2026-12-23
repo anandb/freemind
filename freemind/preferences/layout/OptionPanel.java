@@ -651,6 +651,9 @@ public class OptionPanel implements TextTranslator {
 		controls.add(new ComboProperty("standardedgestyle.tooltip",
 				FreeMind.RESOURCES_EDGE_STYLE, new String[] { "bezier",
 						"linear" }, this)); // bezier
+		controls.add(new ComboProperty("standardedgestroke.tooltip",
+				FreeMind.RESOURCES_EDGE_STROKE, new String[] { "solid",
+						"dotted", "dashed" }, this)); // dotted
 
 		// controls.add(new ComboProperty(
 		//
